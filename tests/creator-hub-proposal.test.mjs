@@ -95,6 +95,7 @@ test("preserves accessibility and responsive navigation basics", () => {
 
 test("limits outbound links to the proposal's intended destinations", () => {
   const allowed = new Set([
+    "favicon.png",
     "#main-content",
     "#top",
     "#start",
