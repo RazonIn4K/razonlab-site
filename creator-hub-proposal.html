@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Razon Lab Creator Hub Proposal</title>
+<meta name="description" content="A source-only proposal for Razon Lab as David Ortiz's personal creator hub for AI, software, security, experiments, honest rants, and learning in public.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e1116">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root {
+    --bg: #0e1116;
+    --bg-alt: #121923;
+    --card: #161f2b;
+    --card-soft: #101720;
+    --line: #2a3a4b;
+    --ink: #edf4fa;
+    --muted: #a8bacb;
+    --teal: #2dd4bf;
+    --teal-dark: #14b8a6;
+    --amber: #f2a35e;
+    --radius: 18px;
+    --max: 1120px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+  a:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 4px;
+    border-radius: 5px;
+  }
+
+  .wrap { width: min(100% - 44px, var(--max)); margin-inline: auto; }
+  .skip-link {
+    position: absolute;
+    top: -100px;
+    left: 12px;
+    z-index: 50;
+    padding: 10px 14px;
+    border-radius: 9px;
+    background: var(--teal);
+    color: #06231f;
+    font-weight: 850;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 10px; }
+
+  .proposal-note {
+    border-bottom: 1px solid rgba(242, 163, 94, .42);
+    background: rgba(242, 163, 94, .09);
+    color: #ffd2a9;
+    font-size: .88rem;
+  }
+  .proposal-note .wrap { padding-block: 9px; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    border-bottom: 1px solid var(--line);
+    background: rgba(14, 17, 22, .92);
+    backdrop-filter: blur(12px);
+  }
+  .nav .wrap {
+    display: flex;
+    min-height: 68px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    letter-spacing: -.025em;
+    text-decoration: none;
+  }
+  .logo img { width: 34px; height: 34px; border-radius: 10px; }
+  .nav nav { display: flex; align-items: center; gap: 20px; color: var(--muted); font-size: .91rem; }
+  .nav nav a { text-decoration: none; }
+  .nav nav a:hover { color: var(--ink); }
+
+  .hero {
+    padding: 92px 0 68px;
+    background:
+      radial-gradient(900px 480px at 86% -8%, rgba(45, 212, 191, .15), transparent 62%),
+      radial-gradient(760px 440px at -5% 5%, rgba(242, 163, 94, .09), transparent 58%);
+  }
+  .relationship {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 7px 12px;
+    border: 1px solid rgba(45, 212, 191, .37);
+    border-radius: 999px;
+    background: rgba(45, 212, 191, .07);
+    color: var(--teal);
+    font-size: .84rem;
+    font-weight: 820;
+  }
+  .relationship::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+  h1 {
+    max-width: 980px;
+    margin: 0 0 22px;
+    font-size: clamp(2.65rem, 7.4vw, 5.4rem);
+    line-height: .98;
+    letter-spacing: -.05em;
+  }
+  .lede {
+    max-width: 73ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(1.06rem, 2.2vw, 1.3rem);
+  }
+  .lede strong { color: var(--ink); }
+  .translation {
+    display: block;
+    margin-top: 11px;
+    color: #c7d7e5;
+    font-size: .97rem;
+    font-style: italic;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .button {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--ink);
+    font-weight: 840;
+    text-decoration: none;
+  }
+  .button.primary {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    color: #06231f;
+  }
+  .button:hover { transform: translateY(-1px); }
+
+  .principle {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+    align-items: center;
+    margin-top: 46px;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(16, 23, 32, .9);
+  }
+  .principle-mark { color: var(--amber); font-size: 2rem; font-weight: 950; line-height: 1; }
+  .principle-copy strong { display: block; }
+  .principle-copy span { color: var(--muted); font-size: .94rem; }
+
+  section { padding: 66px 0; scroll-margin-top: 86px; }
+  section.alt { border-block: 1px solid var(--line); background: var(--bg-alt); }
+  .eyebrow {
+    color: var(--teal);
+    font-size: .76rem;
+    font-weight: 850;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  h2 {
+    max-width: 830px;
+    margin: .38rem 0 .95rem;
+    font-size: clamp(1.85rem, 4.2vw, 2.8rem);
+    line-height: 1.07;
+    letter-spacing: -.03em;
+  }
+  .intro { max-width: 72ch; margin: 0 0 30px; color: var(--muted); }
+  .grid { display: grid; gap: 16px; }
+  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card {
+    padding: 23px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+  .card .number {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--amber);
+    font-size: .81rem;
+    font-weight: 880;
+    letter-spacing: .1em;
+  }
+  .card h3 { margin: 0 0 .5rem; font-size: 1.13rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .96rem; }
+  .card p + p { margin-top: 12px; }
+
+  .channel-card {
+    display: block;
+    min-height: 180px;
+    text-decoration: none;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .channel-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .channel-card .destination { display: block; margin-top: 18px; color: var(--teal); font-size: .89rem; font-weight: 830; }
+  .channel-card.pending { border-style: dashed; }
+  .channel-card.pending .destination { color: var(--amber); }
+
+  .lab-record {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+  .method-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .method-list li {
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card-soft);
+    color: var(--muted);
+    font-size: .92rem;
+  }
+  .method-list strong { display: block; margin-bottom: 3px; color: var(--teal); }
+  .zero-state {
+    display: grid;
+    place-items: center;
+    min-height: 100%;
+    padding: 30px;
+    border: 1px dashed #466078;
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, rgba(22, 31, 43, .92), rgba(16, 23, 32, .92));
+    text-align: center;
+  }
+  .zero-state strong { display: block; margin-bottom: 8px; font-size: 1.25rem; }
+  .zero-state span { color: var(--muted); }
+
+  .relationship-grid .card:nth-child(1) { border-top: 3px solid var(--amber); }
+  .relationship-grid .card:nth-child(2) { border-top: 3px solid var(--teal); }
+  .relationship-grid .card:nth-child(3) { border-top: 3px solid #7cb7d1; }
+
+  .safety { border-left: 4px solid var(--teal); }
+  .safety ul { margin: 15px 0 0; padding-left: 20px; color: var(--muted); }
+  .safety li + li { margin-top: 8px; }
+
+  footer { padding: 36px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .91rem; }
+  footer .wrap { display: flex; align-items: flex-start; justify-content: space-between; gap: 26px; }
+  footer p { max-width: 65ch; margin: 8px 0 0; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+  .footer-links a { color: var(--teal); font-weight: 800; text-decoration: none; white-space: nowrap; }
+
+  @media (max-width: 850px) {
+    .grid.three { grid-template-columns: 1fr 1fr; }
+    .lab-record { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 660px) {
+    .wrap { width: min(100% - 32px, var(--max)); }
+    .nav .wrap { align-items: flex-start; flex-direction: column; gap: 8px; padding-block: 10px; }
+    .nav nav { width: 100%; justify-content: space-between; gap: 10px; overflow: visible; padding-bottom: 3px; font-size: .78rem; }
+    .nav nav a { white-space: nowrap; }
+    .hero { padding: 60px 0 48px; }
+    .principle { grid-template-columns: 1fr; gap: 8px; }
+    section { padding: 50px 0; scroll-margin-top: 116px; }
+    .grid.three, .grid.two, .method-list { grid-template-columns: 1fr; }
+    footer .wrap { flex-direction: column; }
+  }
+  @media (max-width: 370px) {
+    .nav nav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+    .nav nav a { white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .button, .channel-card { transition: none; }
+    .button:hover, .channel-card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div class="proposal-note">
+  <div class="wrap"><strong>Source-only proposal:</strong> not deployed, not indexed, and not a statement of legal or payment identity.</div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Razon Lab, back to top">
+      <img src="favicon.png" alt="">
+      <span>Razon Lab</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#start">Start here</a>
+      <a href="#lab-notes">Lab notes</a>
+      <a href="#channels">Channels</a>
+      <a href="#relationship">How it fits</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="relationship">The creator side of David Ortiz</div>
+      <h1>Trying to turn powerful tools into actual leverage.</h1>
+      <p class="lede"><strong>Razon Lab is where I test AI tools, build software and automations, study security, and talk honestly about what works, what fails, and what still confuses me.</strong> The point is not to act like I have everything figured out. The point is to make the process visible—and improve it.
+        <span class="translation" lang="es">IA, software, seguridad, experimentos y aprendizaje en público, con resultados y límites honestos.</span>
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://www.youtube.com/@razonlab" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+        <a class="button" href="#start">See what happens here</a>
+      </div>
+      <div class="principle">
+        <div class="principle-mark" aria-hidden="true">01</div>
+        <div class="principle-copy">
+          <strong>One honest experiment at a time.</strong>
+          <span>Rants, builds, mistakes, and technical tests can be public without automatically becoming proof, advice, or a business claim.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="start">
+    <div class="wrap">
+      <div class="eyebrow">Start here</div>
+      <h2>This is a working lab, not a polished guru feed.</h2>
+      <p class="intro">The content can move between frustration, experimentation, and technical depth. The common thread is a real question: does this tool, system, or idea improve the way I learn, build, work, or help somebody?</p>
+      <div class="grid three">
+        <article class="card">
+          <span class="number">01 · RANTS & REFLECTIONS</span>
+          <h3>What the tools actually feel like</h3>
+          <p>Honest thoughts about AI overload, productivity, comparison, learning, money, and the gap between having access and creating leverage.</p>
+        </article>
+        <article class="card">
+          <span class="number">02 · BUILDS & EXPERIMENTS</span>
+          <h3>From idea to working system</h3>
+          <p>Websites, automations, AI voice workflows, security tests, coding agents, cloud systems, and the messy decisions behind them.</p>
+        </article>
+        <article class="card">
+          <span class="number">03 · LEARNING IN PUBLIC</span>
+          <h3>Models that change over time</h3>
+          <p>Study notes, diagrams, technical explanations, failures, corrections, and the questions that lead to a better mental model.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="lab-notes">
+    <div class="wrap">
+      <div class="eyebrow">Lab notes</div>
+      <h2>Some experiments deserve a stricter record.</h2>
+      <p class="intro">The evidence-led publication method remains part of Razon Lab. When a video or build makes a technical claim, a Lab Note can preserve the conditions, evidence, limitations, and next test without forcing every personal thought into research-paper form.</p>
+      <div class="lab-record">
+        <article class="card">
+          <h3>The evidence lane</h3>
+          <p>A formal record is separate from the raw process. It should make the result inspectable and keep the conclusion inside the boundary of what was actually tested.</p>
+          <ul class="method-list">
+            <li><strong>Question</strong>What decision or claim is being tested?</li>
+            <li><strong>Environment</strong>Which models, versions, tools, and settings shaped the run?</li>
+            <li><strong>Method</strong>What sequence, inputs, controls, and stop rules were used?</li>
+            <li><strong>Evidence</strong>What was observed, reproduced, inferred, or left unverified?</li>
+            <li><strong>Limitations</strong>Where does the result stop applying?</li>
+            <li><strong>Next test</strong>What would reinforce, narrow, or disprove the conclusion?</li>
+          </ul>
+        </article>
+        <div class="zero-state">
+          <div>
+            <strong>No formal Lab Notes published yet.</strong>
+            <span>That does not stop videos, drafts, streams, or build logs from being shared. It only means they have not crossed the stricter evidence gate.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="channels">
+    <div class="wrap">
+      <div class="eyebrow">Current creator destinations</div>
+      <h2>Follow the format that fits how you like to learn.</h2>
+      <p class="intro">Each platform is responsible for its own availability and current content. No fixed posting or livestream schedule is being promised here.</p>
+      <div class="grid three">
+        <a class="card channel-card" href="https://www.youtube.com/@razonlab" target="_blank" rel="noopener noreferrer">
+          <h3>YouTube</h3>
+          <p>Longer rants, experiments, technical walkthroughs, build logs, Shorts, and future streams.</p>
+          <span class="destination">Open YouTube ↗</span>
+        </a>
+        <a class="card channel-card" href="https://www.instagram.com/razonlab/" target="_blank" rel="noopener noreferrer">
+          <h3>Instagram</h3>
+          <p>Reels, clips, visual proof, and behind-the-scenes progress.</p>
+          <span class="destination">Open Instagram ↗</span>
+        </a>
+        <a class="card channel-card" href="https://www.threads.com/@razonlab" target="_blank" rel="noopener noreferrer">
+          <h3>Threads</h3>
+          <p>Questions, unfinished thoughts, observations, and conversations.</p>
+          <span class="destination">Open Threads ↗</span>
+        </a>
+        <a class="card channel-card" href="https://www.twitch.tv/razonlab" target="_blank" rel="noopener noreferrer">
+          <h3>Twitch</h3>
+          <p>A reserved home for live study, building, and technical experimentation when streaming resumes.</p>
+          <span class="destination">Open Twitch ↗</span>
+        </a>
+        <article class="card channel-card pending">
+          <h3>X / Twitter</h3>
+          <p>The final Razon Lab account and handle are being verified before this proposal publishes a destination.</p>
+          <span class="destination">Pending account audit</span>
+        </article>
+        <article class="card channel-card pending">
+          <h3>TikTok, Facebook & Snapchat</h3>
+          <p>These distribution profiles are being verified or created. They should reuse the same source videos instead of becoming separate production systems.</p>
+          <span class="destination">Setup in progress</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="relationship">
+    <div class="wrap">
+      <div class="eyebrow">How it fits</div>
+      <h2>One person, one creator channel, one business-facing destination.</h2>
+      <p class="intro">These roles help visitors understand where to go without pretending every project or website has the same purpose. This wording describes public intent; it does not settle legal, contracting, payment, or entity relationships.</p>
+      <div class="grid three relationship-grid">
+        <a class="card channel-card" href="https://davidtiz.com/">
+          <h3>David Ortiz</h3>
+          <p>The real person and professional identity: experience, portfolio, technical work, and collaboration context.</p>
+          <span class="destination">Visit DavidTiz ↗</span>
+        </a>
+        <article class="card">
+          <h3>Razon Lab</h3>
+          <p>The creator story: rants, experiments, learning, builds, videos, livestreams, and the process behind the work.</p>
+        </article>
+        <a class="card channel-card" href="https://razonworks.com/">
+          <h3>RazonWorks</h3>
+          <p>The business-facing destination for practical websites, digital systems, demonstrations, and project inquiries.</p>
+          <span class="destination">Visit RazonWorks ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="safety">
+    <div class="wrap">
+      <div class="eyebrow">Public-safe by design</div>
+      <h2>Show the process without exposing what should stay private.</h2>
+      <article class="card safety">
+        <h3>The operating boundary</h3>
+        <ul>
+          <li>Use demo repositories, dummy data, sandbox accounts, test modes, and public-safe notes.</li>
+          <li>Do not intentionally show client, school, banking, payment, personal-message, credential, secret, or production data.</li>
+          <li>Separate direct observation from inference, uncertainty, and promotional claims.</li>
+          <li>Review clips before reposting them to short-form platforms.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top">
+        <img src="favicon.png" alt="">
+        <span>Razon Lab</span>
+      </a>
+      <p>AI tools, software, security, experiments, honest rants, and learning in public. Razon Live Lab may remain the name of a livestream or recurring show inside the broader Razon Lab creator identity.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://davidtiz.com/">DavidTiz ↗</a>
+      <a href="https://razonworks.com/">RazonWorks ↗</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
