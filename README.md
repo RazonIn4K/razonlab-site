@@ -1,96 +1,78 @@
-# Razon Lab Migration Source
+# Razon Lab standalone source
 
-This repository preserves the standalone Razon Live Lab source while useful material is evaluated for migration. The selected source role is an evidence-led Razon Lab experiment ledger.
+This repository contains the static source candidate for Razon Lab: an English-first, pseudonymous
+creator workbench for technical field notes, build logs, media, and experiments. Formal Lab Notes
+remain one stricter evidence lane for claims that require an inspectable method, limitations, and
+artifacts.
 
-The repository remains a static site with one self-contained HTML file and no
-build step. The current source candidate replaces the learning-and-broadcast
-presentation with an evidence-led Lab boundary and a zero-record experiment
-ledger. It keeps only public channel destinations verified on 2026-08-12,
-without a recurring availability claim, and keeps sibling-site links
-classification-neutral. It also replaces the outdated live-stream social card.
-These are source changes only; no hosting, domain, or redirect behavior has
-been changed here.
+The current branch promotes that accepted content direction into `index.html`, adds a versioned
+creator social card, and keeps verified creator destinations together without promising a posting
+or livestream schedule. These are source changes only. No hosting, deployment, domain, DNS,
+redirect, account, analytics, or provider state is changed or proven here.
 
 ## Brand role
 
-- **Audience:** technical peers, builders, and security researchers.
-- **Job:** make an experiment, benchmark, writeup, or demo inspectable.
-- **Proof:** method, environment, observations, limitations, evidence status, and reproducible artifacts.
-- **Not represented here:** service intake, curriculum, or David's personal portfolio and contact hub.
+- **Audience:** people following candid technical learning, builds, media, and experiments.
+- **Job:** learn with Razon Lab as tools and systems are tested and built in public.
+- **Proof:** creator reflection and working artifacts for ordinary posts; an explicit evidence
+  contract for Formal Lab Notes.
+- **Voice:** first person, direct, curious, and clear about mistakes and uncertainty.
+- **Not represented here:** personal legal identity, commercial intake, curriculum, private
+  material, or unsupported results.
 
-DavidTiz is the current personal portfolio and collaboration surface.
-RazonWorks and High Encode Learning are retained only as verified public-site
-destinations. Their presence does not classify a legal, ownership, commercial,
-learning, payment, contract, domain, replacement, or organizational
-relationship.
-
-The unresolved identity decision is tracked in `RazonIn4K/razonworks#160`.
-Read [docs/BRAND-BOUNDARY.md](docs/BRAND-BOUNDARY.md) for the local evidence and
-migration rules.
+RazonWorks appears only as a neutral business-intent destination. Its presence does not classify a
+legal, ownership, payment, contracting, employment, domain, or organizational relationship. Those
+questions remain outside this source packet.
 
 ## Files
 
-- `index.html`: the standalone evidence-led Lab source, including inline CSS, metadata, minimal structured data, and visible copy.
+- `index.html`: the standalone creator-workbench source, including metadata, minimal structured
+  data, inline CSS, visible copy, and bounded navigation.
 - `favicon.png`: current logo and favicon.
-- `og.png`: 1200 x 630 research-led social preview image. It was generated on
-  2026-08-12 from the repository's prior `og.png` as an edit reference, then
-  downscaled and losslessly optimized locally. The generated visual contains
-  no third-party media, people, customer material, or externally licensed
-  assets. The recorded provenance does not replace final publication approval.
-- `robots.txt`: public crawler policy with one canonical sitemap reference.
+- `og-creator-v2.png`: 1200 × 630 creator-workbench social image generated for this source packet.
+  It contains no person, private data, customer material, third-party media, or identity claim.
+- `og.png`: prior evidence-led social card retained for source provenance; it is not referenced by
+  current metadata.
+- `robots.txt`: crawler policy with one canonical sitemap reference.
 - `sitemap.xml`: one-entry sitemap containing only `https://razonlab.com/`.
-- `docs/BRAND-BOUNDARY.md`: target brand contract, evidence standard, and migration guardrails.
-- `docs/migration/standalone-source-inventory.json`: source revision, runtime
-  hashes, artifact classifications, and required follow-up evidence.
-- `tests/migration-inventory.test.mjs`: fail-closed inventory and runtime-byte
-  integrity checks.
-- `tests/source-boundary.test.mjs`: public-copy, schema, link, discovery, and
-  social-image boundary checks.
-- `tests/discovery-files.test.mjs`: crawler policy, sitemap syntax, and
-  standalone-canonical boundary checks.
-- `AGENTS.md`: contributor instructions and safe migration order.
+- `docs/BRAND-BOUNDARY.md`: creator, evidence, privacy, and cross-property guardrails.
+- `docs/migration/standalone-source-inventory.json`: preserved legacy hashes, current candidate
+  runtime hashes, artifact dispositions, and bounded destination evidence.
+- `tests/creator-hub.test.mjs`: English-first, privacy, lane, destination, and social-card contract.
+- `tests/source-boundary.test.mjs`: broader metadata, schema, claim, link, and accessibility guards.
+- `tests/migration-inventory.test.mjs`: preserved and candidate source integrity checks.
+- `tests/discovery-files.test.mjs`: canonical crawler and sitemap checks.
 
-## Verified external destinations
+## Bounded creator destinations
 
-The candidate links below were checked through their public HTTP response and
-page metadata on 2026-08-12. This verifies the destination and displayed public
-identity only; it does not verify a publishing cadence, future availability, or
-the content of any post or stream.
+The candidate links below establish a destination and displayed public identity only. They do not
+verify a future post, stream, cadence, availability, audience, or earnings claim.
 
-- YouTube: `https://www.youtube.com/@razonlab` (`Razon Live Lab`)
-- Twitch: `https://www.twitch.tv/razonlab` (`RazonLab`)
-- X: `https://x.com/Razonapp` (`Razon Live Lab`, `@Razonapp`)
-- DavidTiz: `https://davidtiz.com/` (personal portfolio)
-- RazonWorks: `https://razonworks.com/` (verified current website destination; classification-neutral)
-- High Encode Learning: `https://highencodelearning.com/` (verified current website destination; classification-neutral)
+- YouTube: `https://www.youtube.com/@razonlab`
+- Twitch: `https://www.twitch.tv/razonlab`
+- X: `https://x.com/Razonapp` (`@Razonapp`; authenticated owner readback recorded August 24, 2026)
+- RazonWorks: `https://razonworks.com/` (neutral business-intent handoff)
 
-## Candidate migration state
+Instagram and Threads are deliberately omitted from the candidate. Their current public profiles
+are not pseudonymous, so neither destination may return to runtime source until its visible profile
+is made pseudonymous and independently reverified.
 
-Candidate `/lab` and `/es/lab` routes exist in separate local source as of
-2026-08-10. This repository has not selected a migration destination or
-verified a preview or production deployment. Do not describe the routes as live
-or infer their relationship to this standalone site.
+## Source status and change control
 
-No standalone-domain redirect is authorized until a destination is selected,
-its hosted behavior is verified, useful source material is preserved, the
-identity decision is resolved, and the user approves the cutover.
+`https://razonlab.com/` remains the standalone source canonical. The repository has not verified
+that the current candidate is deployed there or that a provider is connected to this branch. Do
+not describe this source as live merely because its metadata or sitemap names the canonical URL.
 
-## Hosting record and change control
+Do not deploy, connect Git, change hosting settings, alter DNS, configure redirects, edit accounts,
+or remove preserved source without a separate, current operator instruction.
 
-The previous README recorded Vercel project `razonlab-site` and production domain `razonlab.com`, and stated that the repository was not connected for push-to-deploy. Those details have not been treated as current provider evidence in this source packet.
-
-Do not deploy, connect Git, change Vercel settings, alter DNS, delete the standalone source, or configure a redirect without explicit authorization. A local documentation change is not evidence of hosted state.
-
-## Source-candidate validation
-
-For this source packet:
+## Validation
 
 ```bash
+node --test tests/creator-hub.test.mjs
 node --test tests/*.test.mjs
 git diff --check
 ```
 
-Inspect `index.html` at 320, 390, 768, and 1440 CSS pixels before publication.
-Serve `robots.txt` and `sitemap.xml` locally and verify their response content
-types and exact bodies when they change.
-Provider, DNS, redirect, and live-domain state remain separately unverified.
+Inspect `index.html` at 320, 390, 768, and 1440 CSS pixels before publication. Provider, DNS,
+redirect, and live-domain state remain separately unverified.
