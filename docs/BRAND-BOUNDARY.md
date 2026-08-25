@@ -1,119 +1,96 @@
-# Razon Lab Brand Boundary
+# Razon Lab brand boundary
 
-> Razon Lab publishes inspectable experiment records with explicit evidence and limitations.
+> Build in public. Keep the receipts.
 
 ## Authority
 
-The broader identity relationship is unresolved and tracked in
-`RazonIn4K/razonworks#160`. Until that decision closes, this repository must
-not classify a legal, ownership, commercial, learning, payment, contract,
-domain, replacement, or organizational relationship among the named websites.
+The creator/media content role follows `RazonIn4K/razonworks` ADR 0048. Razon Lab is a pseudonymous
+creator identity; Formal Lab Notes are one evidence-led lane inside it.
+
+Issue `RazonIn4K/razonworks#160` remains unresolved for legal, payment, provider, domain, and
+organizational questions. This content decision does not identify an employer, entity, DBA, parent,
+subsidiary, contracting party, payment recipient, merchant, or domain owner.
 
 ## Brand contract
 
-- **Role:** evidence-led experiment ledger.
-- **Primary audience:** technical peers, builders, and security researchers.
-- **Visitor situation:** evaluating how an emerging AI, automation, or security system behaved under a stated method and environment.
-- **One job:** make a specific experiment, benchmark, writeup, or demo inspectable.
-- **Working promise:** publish reproducible experiments and prototypes only after their evidence and limitations are inspectable.
-- **Primary action:** inspect the method, evidence, limitations, artifacts, and next test.
-- **Proof mode:** research method, environment details, observations, reproduction evidence, and limitations.
-- **Voice:** precise, calm, testable, and explicit about uncertainty.
-- **Visual thesis:** an experiment log whose structure makes evidence status easy to scan, not a services homepage or course catalog.
+- **Role:** English-first public creator workbench.
+- **Primary audience:** people following candid technical learning, builds, media, and experiments.
+- **Visitor situation:** looking for an honest view of how AI, software, automation, security, and
+  cloud work feels while it is being learned and built.
+- **Working promise:** show the process, corrections, and useful artifacts without turning every
+  observation into a supported claim.
+- **Primary action:** watch, read, or follow the format that fits the visitor.
+- **Proof modes:** creator reflection and working artifacts for ordinary content; explicit method,
+  evidence, and limitations for Formal Lab Notes.
+- **Voice:** first person, candid, human, technically curious, and precise about uncertainty.
+- **Visual thesis:** a tactile creator workbench with a clearly labeled evidence lane—not an
+  impersonal institution, generic card template, or commercial homepage.
 
-## In-scope subjects
+## Creator lanes
 
-- experiments, benchmarks, evaluations, and prototypes;
-- emerging AI, automation, and security-system behavior;
-- methods, environments, versions, observed results, limitations, and artifacts;
-- follow-up questions, failed attempts, and next tests.
+### Field notes
+
+Rants, reflections, questions, tool friction, mistakes, corrections, and lessons learned. These can
+be useful without being conclusive.
+
+### Build logs
+
+Software, websites, agent workflows, automations, cloud systems, demonstrations, and security
+tests, with attention to the choices and failures between idea and working artifact.
+
+### Formal Lab Notes
+
+Experiments that make a technical claim use the stricter evidence contract: question or hypothesis,
+environment and versions, method, observed result, evidence status, limitations, inspectable
+artifacts, reproduction provenance when applicable, and next test.
+
+Creator notes, videos, livestreams, and build logs do not inherit Formal Lab Note evidence status
+merely because Razon Lab publishes them.
 
 ## Explicit exclusions
 
-- service packages, pricing, consultation intake, or outcome promises;
-- curriculum, general tutorials, course enrollment, or learner support;
-- David's full personal story, broad portfolio, employment pitch, or personal contact hub;
-- unsupported claims, generic trend commentary, or hype presented as a result.
+- real name, personal portfolio routing, private contact details, credentials, or private messages;
+- service packages, checkout, commercial intake, testimonials, or outcome promises;
+- beginner course catalogs or learner-support claims;
+- fixed posting or livestream schedules without new, current evidence;
+- customer, school, banking, payment, production, or private provider data;
+- unsupported observations presented as proven security, business, or population claims.
 
 ## Public-link boundary
 
-- DavidTiz may be described as David's personal portfolio and collaboration surface.
-- RazonWorks and High Encode Learning may be named and linked only as verified current websites.
-- Keep a full experiment record with Razon Lab. Another website may summarize and link to the record without duplicating it.
+- YouTube, Twitch, and `@Razonapp` are creator destinations with bounded URL and public-identity
+  evidence. A link does not promise cadence, availability, or content quality.
+- Instagram and Threads remain omitted while their public profiles are not pseudonymous. Restore a
+  link only after its visible profile is made pseudonymous and independently reverified.
+- RazonWorks may receive a neutral handoff when the visitor needs business project or service scope.
+- Do not use that handoff to infer or publish a legal, ownership, payment, contracting, employment,
+  domain, or organizational relationship.
+- Do not recreate a broad directory of related properties.
 
-Do not use a sibling link to infer or publish an ownership, entity, DBA,
-commercial, learning, payment, contract, domain-ownership, replacement, or
-organizational relationship. Issue `RazonIn4K/razonworks#160` is the decision
-record for that unresolved boundary.
+## Publication safety
 
-## Evidence standard
+Public work uses demo repositories, dummy data, sandbox accounts, test modes, and reviewed
+artifacts. Never publish secrets, customer data, credentials, personal messages, private provider
+output, recordings, transcripts, or unsafe reproduction material.
 
-Every future experiment page should include the applicable fields:
-
-1. date and publication status;
-2. question or hypothesis;
-3. environment, versions, and configuration needed to interpret the result;
-4. protocol or method;
-5. result labeled as observed, reproduced, inferred, or unverified;
-6. supporting sources and sanitized artifacts;
-7. limitations, failed conditions, and uncertainty;
-8. next test.
-
-Do not turn a local demonstration into a claim about production systems, population prevalence, customer harm, or guaranteed security. Never invent results, metrics, clients, testimonials, or deployment status. Never publish secrets, customer data, access tokens, private provider output, or unsafe artifacts.
+Do not turn a local demonstration into a claim about production systems, population prevalence,
+customer harm, or guaranteed security. Never invent results, metrics, clients, audience figures,
+earnings, testimonials, or deployment state.
 
 ## Current repository status
 
-This repository contains a self-contained `index.html`, `favicon.png`,
-`og.png`, `robots.txt`, and `sitemap.xml`. The current source candidate
-identifies Razon Lab as an evidence-led
-experiment ledger, exposes the evidence contract, and presents an explicit
-zero-record state. It retires learning-in-public, recurring availability,
-generic channel-directory, broad contact, and unsupported identity-schema
-claims. It restores only channel destinations verified on 2026-08-12 and keeps
-the sibling-site links classification-neutral. Its crawler policy and sitemap
-publish only the standalone `https://razonlab.com/` canonical.
+The repository contains a self-contained `index.html`, `favicon.png`, versioned
+`og-creator-v2.png`, retained prior `og.png`, `robots.txt`, and `sitemap.xml`. The current candidate
+presents the creator workbench, keeps the Formal Lab Notes gate honestly empty, links only bounded
+creator and business-intent destinations, and preserves `https://razonlab.com/` as the source
+canonical.
 
-The source inventory at
-`docs/migration/standalone-source-inventory.json` now pins the preserved source
-revision and runtime hashes, classifies each migration artifact, and keeps
-the preserved Phase 0 digests separate from candidate runtime digests. The
-inventory and source tests keep recurring availability, unverified contact, and
-broadcast claims fail-closed. Current destination checks establish URL and
-public-metadata identity only; they do not verify cadence, post content, or
-future availability.
+The source inventory pins preserved legacy bytes separately from current candidate bytes. That
+source evidence does not prove a merge, deployment, provider connection, DNS state, public reach,
+or future account availability.
 
-The hosting and domain details in the README are repository records. They were not live-verified by the documentation-only Phase 0 packet.
+## External-effect boundary
 
-## Candidate migration boundary
-
-- Candidate `/lab` routes exist in local source elsewhere. Their target role,
-  preview state, and production state remain unverified here.
-- Neither Phase 0 nor the standalone source candidate deploys or hosts a replacement route.
-- The source candidate changes `index.html` and `og.png` and adds `robots.txt`
-  and `sitemap.xml`; Vercel configuration, DNS, and the standalone domain
-  remain unchanged by this repository work.
-- `https://razonlab.com/` remains the standalone canonical until a redirect is
-  separately approved and completed.
-- No redirect from `razonlab.com` is authorized until a destination is selected,
-  hosted behavior is verified, useful source material is preserved, the
-  identity decision is resolved, and the user approves the cutover.
-- A later archive or redirect must retain provenance for material that is not moved into the new Lab structure.
-
-## Migration sequence
-
-1. Inventory current copy, claims, schedule information, links, metadata, structured data, and assets. Completed in local source on 2026-08-10.
-2. Classify each item as preserve, rewrite, retire, or verify. Completed in local source on 2026-08-10.
-3. Implement candidate destinations with the evidence contract above without
-   inferring ownership. Local source exists elsewhere; hosted verification
-   remains pending.
-4. Validate language parity, accessibility, responsive layout, metadata, canonical behavior, robots rules, sitemap entries, and hosted behavior.
-5. Preserve archive-worthy standalone artifacts.
-6. Request explicit approval for domain or redirect changes.
-7. Verify the approved cutover from the public domain through the final destination.
-
-## Source-candidate non-goals
-
-This source candidate does not modify analytics, hosting, deployment, DNS,
-redirects, or live accounts. It does not delete the preserved source revision,
-claim a replacement is live, verify an external contact channel, or authorize a
-production cutover.
+This source candidate does not modify hosting, deployment, DNS, redirects, analytics, live
+accounts, or provider settings. Any external effect requires a separate operator packet with an
+exact target, current approval, evidence, and rollback.

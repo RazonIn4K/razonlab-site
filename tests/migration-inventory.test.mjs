@@ -58,7 +58,9 @@ test("pins the preserved runtime source without selecting a migration owner", ()
   assert.equal(inventory.targetRepository, null);
   assert.deepEqual(inventory.targetRoutes, []);
   assert.equal(inventory.targetHostedState, "unverified");
-  assert.equal(inventory.identityDecision, "RazonIn4K/razonworks#160");
+  assert.match(inventory.identityDecision, /ADR 0048/);
+  assert.match(inventory.identityDecision, /issue #160/);
+  assert.equal(inventory.candidateDate, "2026-08-24");
   assert.equal(inventory.candidateStatus, "local-source-only");
   assert.equal(inventory.candidateDeploymentAuthorized, false);
   assert.equal(inventory.candidateRedirectAuthorized, false);
@@ -87,7 +89,7 @@ test("preserves hashes for every pinned source runtime file", () => {
 test("matches every local source candidate file to its recorded digest", async () => {
   assert.deepEqual(
     inventory.candidateRuntimeFiles.map((file) => file.path).sort(),
-    ["favicon.png", "index.html", "og.png", "robots.txt", "sitemap.xml"],
+    ["favicon.png", "index.html", "og-creator-v2.png", "robots.txt", "sitemap.xml"],
   );
 
   for (const file of inventory.candidateRuntimeFiles) {
@@ -102,7 +104,7 @@ test("matches every local source candidate file to its recorded digest", async (
 test("records the bounded external-link verification", () => {
   assert.deepEqual(
     inventory.candidateExternalLinks.map((link) => link.id),
-    ["youtube", "twitch", "x", "personal", "razonworks", "high-encode"],
+    ["youtube", "twitch", "x", "razonworks"],
   );
   assert.deepEqual(
     inventory.candidateExternalLinks.map((link) => link.url),
@@ -110,24 +112,51 @@ test("records the bounded external-link verification", () => {
       "https://www.youtube.com/@razonlab",
       "https://www.twitch.tv/razonlab",
       "https://x.com/Razonapp",
-      "https://davidtiz.com/",
       "https://razonworks.com/",
-      "https://highencodelearning.com/",
     ],
   );
 
   for (const link of inventory.candidateExternalLinks) {
-    assert.equal(link.verifiedAt, "2026-08-12");
+    assert.match(link.verifiedAt, /^2026-08-(12|24)$/);
     assert.equal(link.evidenceStatus, "external-observed");
     assert.ok(link.publicIdentity.trim());
+    assert.ok(link.verificationBasis.trim());
     assert.ok(link.claimBoundary.trim());
   }
 
-  for (const id of ["razonworks", "high-encode"]) {
-    const link = inventory.candidateExternalLinks.find((item) => item.id === id);
-    assert.match(link.claimBoundary, /classification-neutral/i);
-    assert.match(link.claimBoundary, /no relationship is asserted/i);
+  const x = inventory.candidateExternalLinks.find((item) => item.id === "x");
+  assert.equal(x.verifiedAt, "2026-08-24");
+  assert.match(x.verificationBasis, /Authenticated owner session/);
+  assert.match(x.verificationBasis, /no credential or secret retained/i);
+  assert.match(x.claimBoundary, /no handle-stability, cadence, reach, or content claim/i);
+
+  const razonworks = inventory.candidateExternalLinks.find(
+    (item) => item.id === "razonworks",
+  );
+  assert.match(razonworks.claimBoundary, /Neutral business-intent destination/i);
+  assert.match(razonworks.claimBoundary, /no legal, ownership, payment, contracting/i);
+
+  assert.deepEqual(
+    inventory.deferredExternalLinks.map((link) => link.id),
+    ["instagram", "threads"],
+  );
+  for (const link of inventory.deferredExternalLinks) {
+    assert.equal(link.status, "omitted-privacy-review");
+    assert.equal("url" in link, false);
+    assert.match(link.reason, /not currently pseudonymous/i);
+    assert.match(link.returnCondition, /pseudonymous/i);
+    assert.match(link.returnCondition, /reverify/i);
   }
+});
+
+test("records privacy-safe provenance for the versioned creator social card", () => {
+  const image = inventory.candidateRuntimeFiles.find(
+    (file) => file.path === "og-creator-v2.png",
+  );
+  assert.ok(image);
+  assert.match(image.provenance, /AI-generated Razon Lab workbench artwork/);
+  assert.match(image.provenance, /exactly 1200 by 630 pixels/);
+  assert.match(image.provenance, /no person, customer material, private data/);
 });
 
 test("keeps the standalone canonical until an authorized redirect", () => {
@@ -153,6 +182,9 @@ test("does not freeze unresolved ownership or sibling classifications", () => {
     "Commercial project routing",
     "learning-surface routing",
     "Use only RazonWorks-approved analytics",
+    "parent company",
+    "subsidiary",
+    "merchant of record",
   ]) {
     assert.equal(serialized.includes(forbidden), false, `frozen classification: ${forbidden}`);
   }
@@ -185,7 +217,7 @@ test("applies the canonical dispositions to schedules, channels, contact, and br
 
   assert.equal(artifacts["schedule"].classification, "retire");
   assert.equal(artifacts["structured-broadcast"].classification, "retire");
-  assert.equal(artifacts["contact"].classification, "rewrite");
+  assert.equal(artifacts["contact"].classification, "retire");
   assert.equal(artifacts["channel-links"].classification, "rewrite");
   assert.equal(artifacts["channel-links"].evidenceStatus, "external-observed");
   assert.equal(artifacts["related-directory"].classification, "retire");

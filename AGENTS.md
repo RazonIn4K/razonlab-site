@@ -1,50 +1,60 @@
 # AGENTS.md
 
-This file provides guidance to agents and contributors working in this repository.
+This file guides agents and contributors working in the standalone Razon Lab repository.
 
 ## Repository role
 
-This repository preserves the standalone Razon Live Lab source while its useful material is evaluated for migration. The selected source role is an evidence-led Razon Lab experiment ledger.
+Razon Lab is a pseudonymous, English-first creator and media identity for candid technical notes,
+working builds, demonstrations, videos, livestreams, experiments, and lessons learned in public.
+Formal Lab Notes are one stricter evidence lane inside that broader creator workbench; they do not
+define every post.
 
-Razon Lab serves technical peers, builders, and security researchers who want to inspect an experiment, benchmark, writeup, or demo. Its proof comes from methods, environments, observations, limitations, and reproducible artifacts. It is not a commercial intake site, a beginner course catalog, a general creator directory, or a second personal portfolio.
+This source role follows `RazonIn4K/razonworks` ADR 0048. Issue `#160` still tracks unresolved legal,
+payment, provider, domain, and organizational questions. Content-role approval does not classify a
+legal entity, employer, parent, subsidiary, DBA, contracting party, payment recipient, merchant, or
+domain owner.
 
-The broader identity relationship remains unresolved and is tracked in
-`RazonIn4K/razonworks` issue `#160`. This repository may preserve neutral links
-to current public websites, but it must not classify their ownership, legal,
-commercial, learning, payment, contract, or organizational relationships.
-
-Read [docs/BRAND-BOUNDARY.md](docs/BRAND-BOUNDARY.md) before changing content, links, hosting, or migration plans.
+Read [docs/BRAND-BOUNDARY.md](docs/BRAND-BOUNDARY.md) before changing content, links, hosting, or
+migration plans.
 
 ## Current source layout
 
 ```text
-index.html   Current standalone site, including HTML, inline CSS, metadata,
-             structured data, visible copy, and bounded navigation.
-favicon.png Current logo and favicon asset.
-og.png      Current social preview image.
-robots.txt  Public crawler policy and canonical sitemap pointer.
-sitemap.xml One-entry sitemap for the standalone canonical URL.
-README.md   Repository status, change-control rules, and migration boundary.
+index.html          Current standalone creator-workbench candidate: metadata,
+                    structured data, CSS, visible copy, and navigation.
+favicon.png         Current logo and favicon asset.
+og-creator-v2.png   Active candidate social card for the creator-workbench source.
+og.png              Prior evidence-led social card retained for provenance only.
+robots.txt          Public crawler policy and canonical sitemap pointer.
+sitemap.xml         One-entry sitemap for the standalone canonical URL.
+README.md           Repository status, source files, and change-control boundary.
 ```
 
-There is no package manifest or build step. Do not add a framework merely to complete the governance phase.
+There is no package manifest or build step. Do not add a framework merely to change this static
+source.
 
-## Public links and classification boundary
+## Public identity and link boundary
 
-- DavidTiz may be described as David's personal portfolio and collaboration surface.
-- RazonWorks and High Encode Learning may be named and linked only as current public websites.
-- Razon Lab publishes reproducible experiments, benchmarks, evaluations, prototypes, and research artifacts.
+- `Razon Lab` is the only public personal identifier used by this candidate.
+- YouTube, Twitch, and `https://x.com/Razonapp` are creator destinations whose current URL and
+  public identity have bounded evidence. A link promises no cadence or availability.
+- Instagram and Threads are omitted because their current public profiles are not pseudonymous.
+  Do not restore either runtime link until its visible profile is made pseudonymous and reverified.
+- RazonWorks may receive a neutral business-intent handoff. Do not infer or publish a legal,
+  ownership, payment, contracting, employment, domain, or organizational relationship from it.
+- Do not add personal portfolio links, private contact details, broad sibling directories, or
+  commercial controls.
 
-Do not infer or publish an ownership, entity, DBA, commercial, learning,
-payment, contract, domain-ownership, replacement, or organizational
-relationship from those links. Issue `RazonIn4K/razonworks#160` is the decision
-record; the Lab source must not settle it implicitly.
+One complete artifact has one canonical owner. Other properties may publish a distinct summary and
+link only after the destination and public claim have been reviewed.
 
-When another website needs context, summarize and link to the relevant artifact. Do not duplicate a full service description, lesson, personal case narrative, or experiment report.
+## Creator and evidence lanes
 
-## Evidence contract for future Lab material
+Field notes, videos, rants, and build logs may be first person, candid, curious, and honest about
+uncertainty. They must not imply that an observation is a reproduced result, advice, or supported
+client claim.
 
-A Lab artifact should record the fields that apply:
+A Formal Lab Note should record the fields that apply:
 
 - date and status;
 - question or hypothesis;
@@ -56,52 +66,46 @@ A Lab artifact should record the fields that apply:
 - sanitized artifacts or reproduction steps;
 - next test.
 
-Use evidence-safe terms such as `observed`, `reproduced`, `inferred`, and `unverified`. Do not invent experiments, clients, outcomes, metrics, security impact, or production status. Do not publish secrets, customer data, private provider output, or unsafe reproduction material.
+Use evidence-safe terms such as `observed`, `reproduced`, `inferred`, and `unverified`. Do not invent
+experiments, clients, outcomes, metrics, security impact, production status, schedules, or audience
+claims. Never publish secrets, customer data, private provider output, credentials, recordings, or
+unsafe reproduction material.
 
-## Current source-candidate boundary
+## Current source-only boundary
 
-The paired `/lab` and `/es/lab` routes exist in local source elsewhere, but
-their hosted behavior and organizational role have not been verified here.
-This source-only candidate awaiting approval preserves the inventory, rewrites
-the standalone presentation as an evidence-led Lab surface, restores only
-verified public channel destinations without a fixed availability claim, keeps
-sibling-site links classification-neutral, preserves the standalone canonical,
-replaces the outdated social card, and adds local integrity tests. It does not
-authorize or complete any of the following:
+The creator-workbench promotion changes repository source only. It preserves
+`https://razonlab.com/` as the source canonical and updates its versioned candidate social card. It
+does not prove that the candidate is hosted, deployed, merged, publicly reachable, or connected to
+a provider.
 
-- deploying or connecting the repository to Vercel;
-- changing the hosted `razonlab.com` artifact, DNS, redirects, provider
-  settings, or analytics;
-- deleting or archiving the standalone source;
-- claiming that a replacement destination is live.
+Do not perform or claim any of the following without a separate, current operator instruction:
 
-No redirect from the standalone domain is authorized until a destination has
-verified hosted behavior, useful source material has been preserved, the
-identity decision is resolved, and the user approves the cutover.
+- deploy or connect the repository to a hosting provider;
+- change DNS, redirects, analytics, account settings, or provider configuration;
+- delete or archive preserved source or assets;
+- claim a posting or livestream schedule;
+- claim that a replacement destination is live.
 
-## Safe migration order
+## Safe change order
 
-1. Inventory the current source and classify each item as preserve, rewrite,
-   retire, or verify. Completed in local source on 2026-08-10.
-2. Build candidate destinations with evidence fields and language parity without inferring ownership.
-3. Verify metadata, canonical behavior, links, accessibility, responsive layouts, and hosted behavior.
-4. Preserve any standalone material that needs an archive URL or artifact record.
-5. Propose the domain redirect separately and obtain explicit approval.
-6. Verify the redirect and destination after an authorized cutover.
-
-Do not reverse this order. A planned route or local build is not a hosted destination.
+1. Add or update the bounded source work packet and failing-oriented assertions.
+2. Change creator copy, metadata, destinations, or assets without weakening identity and evidence
+   boundaries.
+3. Update candidate inventory hashes only after runtime bytes are fixed.
+4. Verify metadata, links, accessibility, responsive layouts, discovery files, and privacy-safe
+   copy.
+5. Propose provider, domain, or deployment effects separately with exact approval and rollback.
 
 ## Local validation
 
-For source or migration-inventory changes, review the diff and run:
+For source or inventory changes, review the diff and run:
 
 ```bash
+node --test tests/creator-hub.test.mjs
 node --test tests/*.test.mjs
 git diff --check
 ```
 
-Inspect the source at 390, 768, and 1440 CSS pixels when page runtime files change.
-Serve discovery files locally and verify their response content types and bodies
-when `robots.txt` or `sitemap.xml` changes.
-Record provider, Vercel, DNS, redirect, and live-domain checks as not run unless
-they were separately authorized and completed.
+Inspect `index.html` at 320, 390, 768, and 1440 CSS pixels when runtime presentation changes. Record
+provider, DNS, redirect, and live-domain checks as not run unless they were separately authorized
+and observed.

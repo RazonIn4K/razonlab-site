@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2,
-  "inventoryDate": "2026-08-10",
+  "inventoryDate": "2026-08-24",
   "sourceRepository": "RazonIn4K/razonlab-site",
   "sourceRevision": "4ee09a343c10f3ff5177f617193585640f067aab",
   "targetRepository": null,
   "targetRoutes": [],
   "targetHostedState": "unverified",
-  "identityDecision": "RazonIn4K/razonworks#160",
-  "candidateDate": "2026-08-12",
+  "identityDecision": "RazonIn4K/razonworks ADR 0048; issue #160 remains the legal, payment, provider, domain, and organizational hold",
+  "candidateDate": "2026-08-24",
   "candidateStatus": "local-source-only",
   "candidateDeploymentAuthorized": false,
   "candidateRedirectAuthorized": false,
@@ -19,6 +19,7 @@
       "publicIdentity": "Razon Live Lab",
       "verifiedAt": "2026-08-12",
       "evidenceStatus": "external-observed",
+      "verificationBasis": "Public HTTP response and displayed metadata readback.",
       "claimBoundary": "Destination and public metadata only; no cadence or content claim."
     },
     {
@@ -27,23 +28,17 @@
       "publicIdentity": "RazonLab",
       "verifiedAt": "2026-08-12",
       "evidenceStatus": "external-observed",
+      "verificationBasis": "Public HTTP response and displayed metadata readback.",
       "claimBoundary": "Destination and public metadata only; no cadence or content claim."
     },
     {
       "id": "x",
       "url": "https://x.com/Razonapp",
       "publicIdentity": "Razon Live Lab (@Razonapp)",
-      "verifiedAt": "2026-08-12",
+      "verifiedAt": "2026-08-24",
       "evidenceStatus": "external-observed",
-      "claimBoundary": "Destination and public metadata only; no cadence or content claim."
-    },
-    {
-      "id": "personal",
-      "url": "https://davidtiz.com/",
-      "publicIdentity": "David Ortiz personal portfolio",
-      "verifiedAt": "2026-08-12",
-      "evidenceStatus": "external-observed",
-      "claimBoundary": "Personal and collaboration routing only."
+      "verificationBasis": "Authenticated owner session and stable profile identity observed; no credential or secret retained.",
+      "claimBoundary": "Current account control and public identity only; no handle-stability, cadence, reach, or content claim."
     },
     {
       "id": "razonworks",
@@ -51,15 +46,22 @@
       "publicIdentity": "RazonWorks",
       "verifiedAt": "2026-08-12",
       "evidenceStatus": "external-observed",
-      "claimBoundary": "Classification-neutral current website destination; no relationship is asserted."
+      "verificationBasis": "Public HTTP response and displayed website identity readback.",
+      "claimBoundary": "Neutral business-intent destination; no legal, ownership, payment, contracting, employment, domain, or organizational relationship is asserted."
+    }
+  ],
+  "deferredExternalLinks": [
+    {
+      "id": "instagram",
+      "status": "omitted-privacy-review",
+      "reason": "The visible public profile is not currently pseudonymous.",
+      "returnCondition": "Make the visible public profile pseudonymous and independently reverify it before restoring any runtime link."
     },
     {
-      "id": "high-encode",
-      "url": "https://highencodelearning.com/",
-      "publicIdentity": "High Encode Learning",
-      "verifiedAt": "2026-08-12",
-      "evidenceStatus": "external-observed",
-      "claimBoundary": "Classification-neutral current website destination; no relationship is asserted."
+      "id": "threads",
+      "status": "omitted-privacy-review",
+      "reason": "The visible public profile is not currently pseudonymous.",
+      "returnCondition": "Make the visible public profile pseudonymous and independently reverify it before restoring any runtime link."
     }
   ],
   "preservedRuntimeFiles": [
@@ -79,15 +81,16 @@
   "candidateRuntimeFiles": [
     {
       "path": "index.html",
-      "sha256": "f2031989dcb0b2fd96dff49968e5bc9fc6c0cb76e02eb8ff02fcd8fa175e60f3"
+      "sha256": "662b80e8a37d5a1a8effb38c7de2bbecd9588ce372a98d4f72f097c1ca63775d"
     },
     {
       "path": "favicon.png",
       "sha256": "56c82827e2a7263bf96839da66c1947bbe0277e797673fb176a1af28dc85d205"
     },
     {
-      "path": "og.png",
-      "sha256": "16b2238d638d3bf6f351a5cec8b3eada1155bb903b8b97bd167f51e99f8d3922"
+      "path": "og-creator-v2.png",
+      "sha256": "4dc51d30683e6f4e676ec70719a1b909aabfe1d7c2c7d057cee6de6d230bdc57",
+      "provenance": "AI-generated Razon Lab workbench artwork, mechanically center-cropped and resized to exactly 1200 by 630 pixels; no person, customer material, private data, or third-party media."
     },
     {
       "path": "robots.txt",
@@ -105,7 +108,7 @@
       "source": "index.html head title, description, Open Graph, theme color, and favicon declarations",
       "selectors": ["title", "meta[name=description]", "meta[property^=og]", "meta[name=theme-color]"],
       "classification": "rewrite",
-      "destination": "Use standalone Lab metadata without an unverified broadcast schedule or identity relationship claim. Keep https://razonlab.com/ canonical until an authorized redirect is completed.",
+      "destination": "Use pseudonymous creator-workbench metadata without a schedule, real-name, or identity-relationship claim. Keep https://razonlab.com/ canonical until an authorized redirect is completed.",
       "evidenceStatus": "source-observed",
       "followUp": "Verify the standalone canonical and social assets before publishing; change the canonical only with an authorized redirect."
     },
@@ -115,7 +118,7 @@
       "source": "Organization, Person, and WebSite nodes in the JSON-LD graph",
       "selectors": ["script[type=application/ld+json]"],
       "classification": "rewrite",
-      "destination": "Model the standalone Lab only as an evidence-led experiment ledger without publisher, owner, parent, or sibling classifications.",
+      "destination": "Model the standalone Lab as a pseudonymous creator workbench with minimal WebSite and WebPage nodes and no Person, publisher, owner, parent, or sibling classifications.",
       "evidenceStatus": "source-observed",
       "followUp": "Keep publisher, founder, job-title, sameAs, ownership, and organizational relationship assertions out until independently authorized."
     },
@@ -135,7 +138,7 @@
       "source": "Hero name, bilingual tag, live-status line, description, and watch actions",
       "selectors": ["section.hero"],
       "classification": "rewrite",
-      "destination": "Explain the Lab evidence contract and lead with an inspectable experiment or artifact.",
+      "destination": "Lead with the English-first creator workbench, its field-note and build-log lanes, and the distinct Formal Lab Notes evidence gate.",
       "evidenceStatus": "source-observed",
       "followUp": "Remove schedule and live-channel assertions unless independently verified."
     },
@@ -172,17 +175,17 @@
     {
       "id": "channel-links",
       "kind": "external-links",
-      "source": "YouTube, Twitch, X, and GitHub values in LINKS and sameAs arrays",
+      "source": "YouTube, Instagram, Threads, Twitch, X, and historical GitHub values in LINKS and sameAs arrays",
       "selectors": ["script containing const LINKS", "#watch"],
       "classification": "rewrite",
-      "destination": "Expose the three verified Razon Live Lab destinations without a fixed availability or content claim.",
+      "destination": "Expose only YouTube, Twitch, and X as bounded creator destinations. Keep Instagram and Threads omitted until each visible profile is pseudonymous and reverified.",
       "evidenceStatus": "external-observed",
-      "followUp": "Re-verify the public URL and identity metadata before any later publication that changes these links."
+      "followUp": "Re-verify the public URL and visible identity metadata before any later publication that changes these links; never restore a destination whose public profile breaks the pseudonymous boundary."
     },
     {
       "id": "related-directory",
       "kind": "cross-property-directory",
-      "source": "PromptDefenders, High Encode Learning, CSBrain AI, and DavidTiz related-work cards",
+      "source": "PromptDefenders, learning-site, project-site, and personal-portfolio related-work cards",
       "selectors": ["section containing .lane"],
       "classification": "retire",
       "destination": "Use contextual artifact links only; do not recreate a generic sibling-property directory.",
@@ -194,8 +197,8 @@
       "kind": "contact-channel",
       "source": "hello@razonlab.com and broad work, collaboration, and question invitation",
       "selectors": ["#contact", "footer"],
-      "classification": "rewrite",
-      "destination": "Route personal or collaboration intent to DavidTiz; keep sibling-site links classification-neutral and omit unresolved research email contact.",
+      "classification": "retire",
+      "destination": "Omit personal and email contact from the pseudonymous creator candidate; use only the neutral RazonWorks business-intent handoff.",
       "evidenceStatus": "external-unverified",
       "followUp": "Classify contact intent and verify the chosen destination before adding a public action."
     },
@@ -205,9 +208,9 @@
       "source": "Watch, Schedule, Series, and Contact in-page navigation",
       "selectors": ["header.nav nav"],
       "classification": "rewrite",
-      "destination": "Prioritize records, method, evidence status, limitations, artifacts, and next test.",
+      "destination": "Prioritize creator lanes, Formal Lab Notes, bounded channels, and the separate business-intent handoff.",
       "evidenceStatus": "source-observed",
-      "followUp": "Map labels separately for English and Spanish after the integrated route content is final."
+      "followUp": "Keep English primary and any Spanish orientation subordinate; recheck the narrow navigation at 320 pixels."
     },
     {
       "id": "favicon",
@@ -222,12 +225,12 @@
     {
       "id": "social-image",
       "kind": "asset",
-      "source": "og.png",
+      "source": "Legacy og.png and candidate og-creator-v2.png",
       "selectors": ["meta[property=og\\:image]"],
       "classification": "rewrite",
-      "destination": "Create dedicated Lab social art only after title and evidence framing are approved.",
+      "destination": "Use the versioned creator-workbench social card while preserving the legacy social-card digest for provenance.",
       "evidenceStatus": "asset-hash-observed",
-      "followUp": "Preserve the original digest for provenance and verify the replacement at 1200 x 630."
+      "followUp": "Preserve the original digest for provenance; verify the replacement at 1200 x 630 and check it contains no person, real name, customer material, or private data."
     },
     {
       "id": "analytics-placeholder",
