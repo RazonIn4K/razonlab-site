@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Razon Lab Evidence Ledger",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1240,
+      900
+    ],
+    "views": [
+      {
+        "id": "main-path",
+        "label": "Blocked deploy path",
+        "focus": [
+          "github-repo",
+          "vercel-site",
+          "index-html"
+        ],
+        "note": "GitHub source is not connected to Vercel; Issue #4 blocks deploy verification."
+      },
+      {
+        "id": "creator-channels",
+        "label": "Creator channels",
+        "focus": [
+          "index-html",
+          "youtube",
+          "twitch",
+          "x-account"
+        ],
+        "note": "index.html links YouTube, Twitch, and X as observed destinations only."
+      },
+      {
+        "id": "sibling-sites",
+        "label": "Sibling site links",
+        "focus": [
+          "index-html",
+          "davidtiz",
+          "razonworks",
+          "highencode"
+        ],
+        "note": "Classification-neutral links; no ownership or org claims."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "github-repo",
+      "type": "cloud",
+      "label": "RazonIn4K/razonlab-site",
+      "sublabel": "GitHub main",
+      "brand": "github",
+      "pos": [
+        40,
+        392
+      ],
+      "size": [
+        220,
+        72
+      ]
+    },
+    {
+      "id": "vercel-site",
+      "type": "cloud",
+      "label": "Vercel / razonlab.com",
+      "sublabel": "deploy unverified",
+      "brand": "vercel",
+      "tag": "Issue #4",
+      "pos": [
+        360,
+        384
+      ],
+      "size": [
+        220,
+        84
+      ]
+    },
+    {
+      "id": "index-html",
+      "type": "frontend",
+      "label": "index.html",
+      "sublabel": "evidence ledger",
+      "pos": [
+        700,
+        384
+      ],
+      "size": [
+        200,
+        84
+      ]
+    },
+    {
+      "id": "youtube",
+      "type": "external",
+      "label": "YouTube",
+      "sublabel": "@razonlab",
+      "brand": "youtube",
+      "pos": [
+        520,
+        72
+      ],
+      "size": [
+        168,
+        60
+      ]
+    },
+    {
+      "id": "twitch",
+      "type": "external",
+      "label": "Twitch",
+      "sublabel": "razonlab",
+      "pos": [
+        740,
+        72
+      ],
+      "size": [
+        168,
+        60
+      ]
+    },
+    {
+      "id": "x-account",
+      "type": "external",
+      "label": "X",
+      "sublabel": "@Razonapp",
+      "brand": "x",
+      "pos": [
+        960,
+        72
+      ],
+      "size": [
+        168,
+        60
+      ]
+    },
+    {
+      "id": "davidtiz",
+      "type": "external",
+      "label": "davidtiz.com",
+      "sublabel": "personal portfolio",
+      "pos": [
+        520,
+        720
+      ],
+      "size": [
+        168,
+        60
+      ]
+    },
+    {
+      "id": "razonworks",
+      "type": "external",
+      "label": "razonworks.com",
+      "sublabel": "current website",
+      "pos": [
+        740,
+        720
+      ],
+      "size": [
+        168,
+        60
+      ]
+    },
+    {
+      "id": "highencode",
+      "type": "external",
+      "label": "highencodelearning.com",
+      "sublabel": "current website",
+      "pos": [
+        960,
+        720
+      ],
+      "size": [
+        200,
+        60
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Source",
+      "wraps": [
+        "github-repo"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Hosting unverified",
+      "wraps": [
+        "vercel-site"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Static ledger",
+      "wraps": [
+        "index-html"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "External destinations",
+      "wraps": [
+        "youtube",
+        "twitch",
+        "x-account",
+        "davidtiz",
+        "razonworks",
+        "highencode"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "repo-vercel",
+      "from": "github-repo",
+      "to": "vercel-site",
+      "label": "blocked deploy #4",
+      "variant": "security"
+    },
+    {
+      "id": "vercel-index",
+      "from": "vercel-site",
+      "to": "index-html",
+      "label": "serves /",
+      "variant": "emphasis"
+    },
+    {
+      "id": "index-youtube",
+      "from": "index-html",
+      "to": "youtube",
+      "label": "links @razonlab",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "index-twitch",
+      "from": "index-html",
+      "to": "twitch",
+      "label": "links razonlab",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "index-x",
+      "from": "index-html",
+      "to": "x-account",
+      "label": "links @Razonapp",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "left"
+    },
+    {
+      "id": "index-davidtiz",
+      "from": "index-html",
+      "to": "davidtiz",
+      "label": "classification-neutral",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "index-razonworks",
+      "from": "index-html",
+      "to": "razonworks",
+      "label": "classification-neutral",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDx": 48
+    },
+    {
+      "id": "index-highencode",
+      "from": "index-html",
+      "to": "highencode",
+      "label": "classification-neutral",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "left"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Static ledger",
+      "items": [
+        "Single-page HTML/CSS evidence ledger with no build step and no API",
+        "Public assets: /, /favicon.png, /og.png, /robots.txt, /sitemap.xml"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Deploy blocked",
+      "items": [
+        "Recorded Vercel project razonlab-site is not connected for push-to-deploy",
+        "Issue #4 tracks authorization and verification of razonlab.com"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Neutral destinations",
+      "items": [
+        "Creator links: YouTube @razonlab, Twitch razonlab, X @Razonapp",
+        "Sibling sites stay classification-neutral pending razonworks#160"
+      ]
+    }
+  ]
+}
